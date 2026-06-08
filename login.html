@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Login</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f5f6fa;display:flex;min-height:100vh;align-items:center;justify-content:center}
+    .card{background:#fff;padding:24px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.08);width:360px}
+    label{display:block;margin-bottom:6px;font-weight:600}
+    input[type="text"],input[type="password"]{width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;margin-bottom:14px}
+    button{width:100%;padding:10px;background:#2d8cf0;color:#fff;border:0;border-radius:4px;font-weight:600;cursor:pointer}
+    .small{font-size:13px;color:#666;margin-top:8px;text-align:center}
+    .error{color:#b00020;font-size:13px;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h2 style="margin-top:0;margin-bottom:12px">Student Login</h2>
+    <form id="loginForm">
+      <div>
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required>
+      </div>
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter 8-digit password" required>
+      </div>
+      <div id="err" class="error" aria-live="polite" style="display:none"></div>
+      <button type="submit">Login</button>
+    </form>
+    <p class="small">Don't have an account? <a href="register.php">Register</a></p>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const err = document.getElementById('err');
+      const re = /^\d{8}$/; // exactly 8 digits
+      if(!username){
+        err.textContent = 'Please enter your username.';
+        err.style.display = 'block';
+        return;
+      }
+      if(!re.test(password)){
+        err.textContent = 'Password must be exactly 8 digits (numbers only).';
+        err.style.display = 'block';
+        return;
+      }
+      // Passed validation: redirect to index.html
+      window.location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
